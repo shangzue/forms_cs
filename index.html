@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <h1> Order Form</h1>
+
+    <form action="/action_page.php" onsubmit="printReceipt()">
+        <label for="fname">Full name:</label><br>
+        <input type="text" id="fname" name="fname"><br>
+
+        <label for="sec">Grade & Section:</label><br>
+        <input type="text" id="sec" name="sec"><br>
+
+        <br> </br>
+
+        <label for="food">Food:</label>
+        <select name="food" id="food-select">
+            <option>Chicken meal = ₱75</option>
+            <option>Pork meal = ₱85</option>
+            <option>Beef meal = ₱105</option>
+        </select>
+        <br> </br>
+
+        <label for="quan">Quantity (max of 5):</label>
+        <input type="number" id="quan" name="quan" min="1" max="5" value="1">
+
+        <br></br>
+
+        <label for="type"> Customer type:</label>
+        <select name="type" id="type-select">
+            <option>Student</option>
+            <option>Faculty</option>
+            <option>Staff</option>
+        </select>
+        <br> </br>
+        <input type="submit" value="Place order">
+
+        <h1 id="summary"> Order Summary</h1>
+
+        <p id="receipt"></p>
+    </form>
+
+    <script>
+    function printReceipt() {
+        if (window.event) //prevents the page from refreshing when the place order button is clicked
+            window.event.preventDefault();
+
+        //set the IDS to variables
+        let name = document.getElementById("fname").value;
+        let section = document.getElementById("sec").value;
+        let food = document.getElementById("food-select").value;
+        let quantity = parseInt(document.getElementById("quan").value);
+        let type = document.getElementById("type-select").value;
+
+        //calculate the subtotal, discount, and total
+        let subtotal = calculateSubtotal(food, quantity);
+        let discount = calculateDiscount(subtotal, type);
+        let total = subtotal - discount;
+
+        //print the input in the webpage
+        document.getElementById("receipt").innerHTML =
+        
+            "Name: " + name + "<br>" +
+            "Grade & Section: " + section + "<br>" +
+            "Order: " + food + "<br>" +
+            "Quantity: " + quantity + "<br>" +
+            "Subtotal: PHP " + subtotal + "<br>" +
+            "Discount: PHP " + discount + "<br>" +
+            "Total: PHP " + total + "<br><br>" +
+            "Thank you for your patronage!";
+
+        return false; //prevents the form from submitting and refreshing the page
+    }
+
+    function calculateSubtotal(order, quantity) {
+        let price;
+
+        // Determine price based on selected meal
+        switch (order) {
+            case "Chicken meal = ₱75":
+                price = 75;
+                break;
+            case "Pork meal = ₱85":
+                price = 85;
+                break;
+            case "Beef meal = ₱105":
+                price = 105;
+                break;
+            default:
+                return "Item not found";
+        }
+
+        return price * quantity;
+    }
+
+    function calculateDiscount(total, custType) {
+        let discount = 0;
+
+        if (custType === "Student") {
+            discount = total * 0.20;
+        } else {
+            discount = 0;
+        }
+
+        return discount;
+    }
+</script>
+</body>
+
+</html>
